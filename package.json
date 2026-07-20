@@ -1,0 +1,30 @@
+{
+  "name": "ml-afiliados-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Painel e automação multicanal de ofertas com Node.js, Playwright e n8n.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "login": "node src/login.js",
+    "inspect": "node src/inspect.js",
+    "inspect-share": "node src/inspect-share.js",
+    "inspect-categories": "node src/inspect-categories.js",
+    "collect-one": "node src/collect-one.js",
+    "collect": "node src/collect.js",
+    "send-test": "node src/send-test.js",
+    "send-next": "node src/send-next.js",
+    "send-telegram-test": "node src/send-telegram-test.js",
+    "backfill-telegram-today": "node src/backfill-telegram-today.js",
+    "dashboard": "node src/dashboard-server.js",
+    "auto": "node src/auto.js",
+    "install-browser": "playwright install chromium"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "playwright": "^1.52.0"
+  }
+}

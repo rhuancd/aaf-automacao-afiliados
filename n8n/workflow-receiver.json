@@ -1,0 +1,28 @@
+{
+  "name": "ML Afiliados - Receber ofertas",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ml-afiliados-receber",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-receber-produto",
+      "name": "Receber produto",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

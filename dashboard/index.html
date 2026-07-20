@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Painel local para automação multicanal de ofertas afiliadas." />
+    <title>AAF — Automation Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="utility-bar">
+      <span>Automação local e segura</span>
+      <div><span>Node.js + Playwright + n8n</span><button id="themeToggle" aria-label="Alternar tema">Tema escuro</button></div>
+    </div>
+
+    <header class="main-header">
+      <a class="wordmark" href="#top" aria-label="AAF início">A<span>AF</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#dashboard">Painel</a>
+        <a href="#queue">Fila</a>
+        <a href="#channels">Canais</a>
+        <a href="#activity">Atividade</a>
+      </nav>
+      <div class="header-status" id="statusPill"><span></span><b>Carregando</b></div>
+    </header>
+
+    <div class="announcement">
+      <span>CONTROLE TOTAL DA SUA OPERAÇÃO</span>
+      <span class="announcement-detail">Coleta, fila e publicação em um só lugar</span>
+    </div>
+
+    <main id="top">
+      <section class="campaign-hero" id="hero">
+        <div class="hero-copy">
+          <p>AAF / AUTOMATION STUDIO</p>
+          <h1>AUTOMAÇÃO<br />EM MOVIMENTO.</h1>
+          <span>Uma fila inteligente distribuindo oportunidades no Facebook, Instagram e Telegram.</span>
+          <div class="hero-actions">
+            <button class="pill-button light" id="startButton">Iniciar automação</button>
+            <button class="pill-button outline" id="stopButton">Encerrar</button>
+          </div>
+        </div>
+        <div class="hero-product" id="heroProduct">
+          <div class="hero-orbit"></div>
+          <img id="heroImage" alt="Produto em destaque na fila" />
+          <div class="hero-product-label"><small>PRÓXIMA OFERTA</small><strong id="heroTitle">Aguardando produto</strong></div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="dashboard">
+        <div class="section-title">
+          <div><p>VISÃO GERAL</p><h2>Seu ritmo hoje.</h2></div>
+          <span id="scheduleText">Janela de publicação</span>
+        </div>
+
+        <div class="metrics-row">
+          <article><span>01</span><p>Publicações hoje</p><strong id="todayCount">—</strong><small id="dailyLimit">de — planejadas</small></article>
+          <article><span>02</span><p>Produtos na fila</p><strong id="queueCount">—</strong><small id="collectedCount">— no histórico</small></article>
+          <article><span>03</span><p>Intervalo</p><strong id="delayCount">—</strong><small>entre publicações</small></article>
+          <article><span>04</span><p>Pendências</p><strong id="partialCount">—</strong><small>retomadas sem duplicar</small></article>
+        </div>
+      </section>
+
+      <section class="queue-section" id="queue">
+        <div class="section-title">
+          <div><p>PRÓXIMAS PUBLICAÇÕES</p><h2>Na fila agora.</h2></div>
+          <button class="arrow-button" id="refreshButton" aria-label="Atualizar painel">↻</button>
+        </div>
+        <div class="product-rail" id="productRail">
+          <div class="product-skeleton"></div><div class="product-skeleton"></div><div class="product-skeleton"></div>
+        </div>
+      </section>
+
+      <section class="operations">
+        <article class="operations-card">
+          <p>CONTROLE MANUAL</p>
+          <h2>Você decide<br />o próximo passo.</h2>
+          <div class="manual-actions">
+            <button id="collectButton"><span>01</span><b>Coletar novas ofertas</b><i>→</i></button>
+            <button id="sendButton"><span>02</span><b>Publicar próxima oferta</b><i>→</i></button>
+          </div>
+        </article>
+
+        <article class="channels-card" id="channels">
+          <p>DISTRIBUIÇÃO DE HOJE</p>
+          <h2>Três canais.<br />Uma operação.</h2>
+          <div class="channel"><span class="facebook">f</span><div><b>Facebook</b><small>Produtos Aulaine</small></div><strong id="facebookCount">—</strong></div>
+          <div class="channel"><span class="instagram">◎</span><div><b>Instagram</b><small>@produtosaulaine</small></div><strong id="instagramCount">—</strong></div>
+          <div class="channel"><span class="telegram">➤</span><div><b>Telegram</b><small>@ProdutosAuline</small></div><strong id="telegramCount">—</strong></div>
+        </article>
+      </section>
+
+      <section class="activity-section" id="activity">
+        <div class="section-title"><div><p>AO VIVO</p><h2>Atividade recente.</h2></div></div>
+        <div class="activity-list" id="activityList"><div class="empty-state">As atividades aparecerão aqui.</div></div>
+      </section>
+    </main>
+
+    <footer><a class="wordmark" href="#top">A<span>AF</span></a><p>Automação multicanal construída com Node.js, Playwright e n8n.</p><small>Projeto de portfólio • 2026</small></footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
