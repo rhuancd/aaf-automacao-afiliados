@@ -68,14 +68,17 @@ function runTask(name, script) {
 }
 
 async function statusPayload() {
-  const [products, delivery] = await Promise.all([
+  const [products, delivery, carouselState] = await Promise.all([
     readJson('collected-products.json', []),
-    readJson('delivery-state.json', { sent: {}, partial: {} })
+    readJson('delivery-state.json', { sent: {}, partial: {} }),
+    readJson('carousel-state.json', { sent: {}, partial: null })
   ]);
   const sent = delivery.sent || {};
   const partial = delivery.partial || {};
   const today = todayKey();
   const todayRecords = Object.values(sent).filter((record) => record?.sentAt && todayKey(record.sentAt) === today);
+  const todayCarousels = Object.values(carouselState.sent || {})
+    .filter((record) => record?.sentAt && todayKey(record.sentAt) === today);
   const queuedProducts = products.filter((product) => !sent[String(product.id)]);
   const queue = queuedProducts.length;
   const platformCount = (platform) => todayRecords.filter((record) =>
@@ -86,8 +89,11 @@ async function statusPayload() {
     queue,
     collected: products.length,
     partial: Object.keys(partial).length,
-    today: todayRecords.length,
-    limit: Number(process.env.AUTO_DAILY_POST_LIMIT || 20),
+    today: /^(1|true|yes|sim)$/i.test(String(process.env.CAROUSEL_MODE || 'false'))
+      ? todayCarousels.length : todayRecords.length,
+    limit: /^(1|true|yes|sim)$/i.test(String(process.env.CAROUSEL_MODE || 'false'))
+      ? Number(process.env.CAROUSELS_PER_DAY || 4)
+      : Number(process.env.AUTO_DAILY_POST_LIMIT || 20),
     schedule: {
       start: Number(process.env.AUTO_START_HOUR || 9),
       end: Number(process.env.AUTO_END_HOUR || 21),
@@ -130,6 +136,11 @@ async function handleApi(request, response, pathname) {
   if (request.method === 'POST' && pathname === '/api/collect') {
     runTask('Coleta manual', 'collect.js');
     return json(response, 202, { ok: true, message: 'Coleta iniciada.' });
+  }
+  if (request.method === 'POST' && pathname === '/api/send-next'
+      && /^(1|true|yes|sim)$/i.test(String(process.env.CAROUSEL_MODE || 'false'))) {
+    runTask('Carrossel manual', 'send-carousel.js');
+    return json(response, 202, { ok: true, message: 'Próximo carrossel em processamento.' });
   }
   if (request.method === 'POST' && pathname === '/api/send-next') {
     runTask('Publicação manual', 'send-next.js');

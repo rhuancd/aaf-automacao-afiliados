@@ -16,3 +16,6 @@ data/share-report.json
 data/product-sample.json
 data/collected-products.json
 data/delivery-state.json
+data/carousel-state.json
+data/carousel-state*.json
+data/facebook-individual-state.json

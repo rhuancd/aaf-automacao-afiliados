@@ -14,11 +14,15 @@
     "collect": "node src/collect.js",
     "send-test": "node src/send-test.js",
     "send-next": "node src/send-next.js",
+    "send-carousel": "node src/send-carousel.js",
+    "send-facebook-next": "node src/send-facebook-next.js",
+    "send-carousel-test": "node src/send-carousel-test.js",
     "send-telegram-test": "node src/send-telegram-test.js",
     "backfill-telegram-today": "node src/backfill-telegram-today.js",
     "dashboard": "node src/dashboard-server.js",
     "auto": "node src/auto.js",
-    "install-browser": "playwright install chromium"
+    "install-browser": "playwright install chromium",
+    "test": "node --test test/carousel.test.js"
   },
   "engines": {
     "node": ">=20"

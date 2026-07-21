@@ -134,6 +134,20 @@ O projeto não tenta contornar CAPTCHA, autenticação em duas etapas ou mecanis
 
 Antes de utilizar este projeto, revise os termos de uso das plataformas envolvidas e as regras do programa de afiliados. A automação deve operar apenas em contas autorizadas pelo usuário.
 
+## Modo carrossel
+
+O AAF também pode agrupar ofertas relacionadas em carrosséis no Instagram, manter os links afiliados individuais no Telegram e publicar uma oferta individual no Facebook a cada ciclo. Esse modo oferece:
+
+- até cinco produtos por carrossel no Instagram;
+- uma publicação individual no Facebook a cada três horas;
+- agrupamento automático por categoria;
+- preços, desconto, parcelamento e avaliação no payload;
+- chamada para o Telegram sem URL na legenda do Instagram;
+- limite recomendado de até quatro carrosséis por dia;
+- retomada por canal sem duplicar publicações já confirmadas.
+
+Consulte [a configuração dos carrosséis](docs/CARROSSEIS.md) antes de ativar esse modo.
+
 ## Licença
 
 Distribuído sob a licença MIT. Consulte `LICENSE`.
