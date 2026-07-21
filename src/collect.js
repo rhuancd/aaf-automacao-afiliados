@@ -79,7 +79,7 @@ try {
   const collectionDeadline = Date.now() + Math.max(Number(process.env.COLLECTION_MAX_MINUTES || 6), 2) * 60_000;
   const added = [];
 
-  async function collectCurrentView(viewName) {
+  async function collectCurrentView(viewName, category = viewName) {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(1200);
     const buttons = page.getByRole('button', { name: 'Compartilhar', exact: true });
@@ -102,7 +102,8 @@ try {
           productPageUrl: visible.productPageUrl,
           affiliateLink,
           imageUrl: visible.imageUrl,
-          visibleCardText: clean(visible.visibleCardText)
+          visibleCardText: clean(visible.visibleCardText),
+          category: clean(category, 120)
         };
         added.push(product);
         history.push(product);
@@ -221,7 +222,7 @@ try {
         continue;
       }
       await page.waitForTimeout(1800);
-      await collectCurrentView(`Categoria: ${categoryName}`);
+      await collectCurrentView(`Categoria: ${categoryName}`, categoryName);
     } catch (error) {
       logger.warn(`Não foi possível pesquisar a categoria ${categoryName}; seguindo adiante.`, error.message);
       await page.keyboard.press('Escape').catch(() => {});
